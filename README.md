@@ -28,3 +28,7 @@ This repository is designed as a portfolio-ready reference for enterprise fronte
 - Global state management
 - Testing setup
 - Design system foundation
+- Mock authentication flow with Zustand
+- Protected routes
+- Dashboard module
+- Unit testing with Vitest and Testing Library
