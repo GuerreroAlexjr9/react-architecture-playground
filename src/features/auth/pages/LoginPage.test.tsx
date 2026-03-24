@@ -1,31 +1,150 @@
-import { render, screen } from '@testing-library/react';
+import { describe, it, expect, beforeEach } from 'vitest';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter } from 'react-router-dom';
+import { BrowserRouter } from 'react-router-dom';
 import { LoginPage } from './LoginPage';
+import { useAuthStore } from '../../../app/store/authStore';
 
 describe('LoginPage', () => {
-  it('renders login screen and sign in button', () => {
-    render(
-      <MemoryRouter>
-        <LoginPage />
-      </MemoryRouter>
-    );
-
-    expect(screen.getByText('Login')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /sign in/i })).toBeInTheDocument();
+  beforeEach(() => {
+    useAuthStore.setState({
+      user: null,
+      isAuthenticated: false,
+      isLoading: false,
+      error: null,
+    });
   });
 
-  it('allows user interaction with sign in button', async () => {
-    const user = userEvent.setup();
-
+  it('renders login form with email and password fields', () => {
     render(
-      <MemoryRouter>
+      <BrowserRouter>
         <LoginPage />
-      </MemoryRouter>
+      </BrowserRouter>
     );
 
-    await user.click(screen.getByRole('button', { name: /sign in/i }));
+    expect(screen.getByText(/React/)).toBeInTheDocument();
+    expect(screen.getByLabelText(/Email/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/Password/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Sign in/i })).toBeInTheDocument();
+  });
 
-    expect(screen.getByRole('button', { name: /sign in/i })).toBeInTheDocument();
+  it('displays mock credentials section', () => {
+    render(
+      <BrowserRouter>
+        <LoginPage />
+      </BrowserRouter>
+    );
+
+    expect(screen.getByText(/Mock Credentials/i)).toBeInTheDocument();
+    expect(screen.getByText(/admin@example.com/)).toBeInTheDocument();
+    expect(screen.getByText(/user@example.com/)).toBeInTheDocument();
+  });
+
+  it('allows user to fill form with credentials from mock credentials', async () => {
+    const testUser = userEvent.setup();
+
+    render(
+      <BrowserRouter>
+        <LoginPage />
+      </BrowserRouter>
+    );
+
+    const mockCredentialCard = screen.getByText(/admin@example.com/).closest('div');
+    await testUser.click(mockCredentialCard!);
+
+    const emailInput = screen.getByLabelText(/Email/i) as HTMLInputElement;
+    const passwordInput = screen.getByLabelText(/Password/i) as HTMLInputElement;
+
+    expect(emailInput.value).toBe('admin@example.com');
+    expect(passwordInput.value).toBe('admin123');
+  });
+
+  it('displays loading state while submitting', async () => {
+    const testUser = userEvent.setup();
+
+    render(
+      <BrowserRouter>
+        <LoginPage />
+      </BrowserRouter>
+    );
+
+    const emailInput = screen.getByLabelText(/Email/i);
+    const passwordInput = screen.getByLabelText(/Password/i);
+    const submitButton = screen.getByRole('button', { name: /Sign in/i });
+
+    await testUser.type(emailInput, 'admin@example.com');
+    await testUser.type(passwordInput, 'admin123');
+    await testUser.click(submitButton);
+
+    // Button should show loading state
+    expect(submitButton).toBeDisabled();
+  });
+
+  it('displays error message on failed login', async () => {
+    const testUser = userEvent.setup();
+
+    render(
+      <BrowserRouter>
+        <LoginPage />
+      </BrowserRouter>
+    );
+
+    const emailInput = screen.getByLabelText(/Email/i);
+    const passwordInput = screen.getByLabelText(/Password/i);
+    const submitButton = screen.getByRole('button', { name: /Sign in/i });
+
+    await testUser.type(emailInput, 'admin@example.com');
+    await testUser.type(passwordInput, 'wrongpassword');
+    await testUser.click(submitButton);
+
+    await waitFor(() => {
+      expect(screen.getByText(/Invalid email or password/i)).toBeInTheDocument();
+    });
+  });
+
+  it('successfully logs in with valid credentials', async () => {
+    const testUser = userEvent.setup();
+
+    render(
+      <BrowserRouter>
+        <LoginPage />
+      </BrowserRouter>
+    );
+
+    const emailInput = screen.getByLabelText(/Email/i);
+    const passwordInput = screen.getByLabelText(/Password/i);
+    const submitButton = screen.getByRole('button', { name: /Sign in/i });
+
+    await testUser.type(emailInput, 'admin@example.com');
+    await testUser.type(passwordInput, 'admin123');
+    await testUser.click(submitButton);
+
+    await waitFor(() => {
+      expect(useAuthStore.getState().isAuthenticated).toBe(true);
+      expect(useAuthStore.getState().user?.name).toBe('Alex Guerrero');
+    });
+  });
+
+  it('requires email field', async () => {
+
+    render(
+      <BrowserRouter>
+        <LoginPage />
+      </BrowserRouter>
+    );
+
+    const emailInput = screen.getByLabelText(/Email/i) as HTMLInputElement;
+    expect(emailInput.required).toBe(true);
+  });
+
+  it('requires password field', async () => {
+    render(
+      <BrowserRouter>
+        <LoginPage />
+      </BrowserRouter>
+    );
+
+    const passwordInput = screen.getByLabelText(/Password/i) as HTMLInputElement;
+    expect(passwordInput.required).toBe(true);
   });
 });
