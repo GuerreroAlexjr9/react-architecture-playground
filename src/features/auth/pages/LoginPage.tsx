@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Card, Button, Input, Badge } from '../../../shared/components/ui';
+import { Logo } from '../../../shared/brand';
 import { useAuth } from '../hooks/useAuth';
 import { AuthService } from '../services/authService';
 import type { AuthCredentials } from '../types/auth.types';
@@ -41,13 +42,14 @@ export function LoginPage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-[var(--bg-app)] to-[var(--bg-surface)] flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md">
-        {/* Logo / Header */}
+        {/* Brand */}
         <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-[var(--text-primary)] mb-2">
-            React<span className="text-[var(--primary)]">Arch</span>
+          <Logo className="h-10 w-10 mx-auto mb-4 text-[var(--primary)]" />
+          <h1 className="text-4xl font-bold text-[var(--text-primary)] mb-2 tracking-tight">
+            Axiom
           </h1>
           <p className="text-[var(--text-secondary)]">
-            Sign in to explore the product architecture baseline
+            Frontend architecture, from first principles.
           </p>
         </div>
 
