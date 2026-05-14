@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0A1330"/>
+      <stop offset="100%" stop-color="#050A1C"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4F7CFF"/>
+      <stop offset="100%" stop-color="#6B91FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g transform="translate(120 180)" fill="none" stroke="url(#accent)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 240 L120 0 L240 240"/>
+    <path d="M48 168 L192 168"/>
+  </g>
+  <g transform="translate(420 240)" font-family="Inter, system-ui, sans-serif" fill="#F5F7FA">
+    <text font-size="96" font-weight="700" letter-spacing="-2">Axiom</text>
+    <text y="80" font-size="32" font-weight="400" fill="#A8B2C7">Frontend architecture, from first principles.</text>
+  </g>
+</svg>

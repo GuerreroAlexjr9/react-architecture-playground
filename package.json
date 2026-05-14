@@ -1,7 +1,8 @@
 {
-  "name": "react-architecture-playground",
+  "name": "axiom",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
+  "description": "Axiom — Frontend architecture, from first principles.",
   "type": "module",
   "scripts": {
     "dev": "vite",
