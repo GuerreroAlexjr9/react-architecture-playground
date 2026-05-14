@@ -1,6 +1,6 @@
 import React from 'react';
-import { useAuth } from '../../features/auth/hooks/useAuth';
-import { Badge } from '../components/Badge';
+import { useAuth } from '../../../../features/auth/hooks/useAuth';
+import { Badge } from '../../ui/Badge';
 
 /**
  * Topbar component

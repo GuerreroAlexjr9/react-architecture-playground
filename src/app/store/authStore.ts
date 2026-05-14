@@ -7,7 +7,14 @@ interface AuthStoreState {
   isAuthenticated: boolean;
   isLoading: boolean;
   error: string | null;
-  login: (credentials: AuthCredentials) => Promise<void>;
+  /**
+   * Attempts to authenticate with the given credentials.
+   * Returns the authenticated `User` on success, or `null` when the
+   * credentials are invalid or the request fails. Errors are surfaced
+   * via the `error` field; this function never throws for expected
+   * authentication failures so callers can branch on the return value.
+   */
+  login: (credentials: AuthCredentials) => Promise<User | null>;
   logout: () => Promise<void>;
   clearError: () => void;
 }
@@ -33,17 +40,19 @@ export const useAuthStore = create<AuthStoreState>((set) => ({
           isLoading: false,
           error: null,
         });
-      } else {
-        set({
-          isLoading: false,
-          error: response.error || 'Login failed',
-        });
+        return response.user;
       }
+      set({
+        isLoading: false,
+        error: response.error || 'Login failed',
+      });
+      return null;
     } catch (err) {
       set({
         isLoading: false,
         error: err instanceof Error ? err.message : 'An error occurred',
       });
+      return null;
     }
   },
 

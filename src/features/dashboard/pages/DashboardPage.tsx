@@ -1,9 +1,7 @@
-import { AppShell } from '../../../shared/layouts/AppShell';
-import { Sidebar } from '../../../shared/layouts/Sidebar';
-import { Topbar } from '../../../shared/layouts/Topbar';
-import { PageHeader } from '../../../shared/layouts/PageHeader';
-import { Card } from '../../../shared/components/Card';
-import { Badge } from '../../../shared/components/Badge';
+import { AppShell } from '../../../shared/layouts/app-shell';
+import { Sidebar, Topbar } from '../../../shared/components/navigation';
+import { PageHeader } from '../../../shared/components/page-header';
+import { Card, Badge } from '../../../shared/components/ui';
 import { useAuth } from '../../auth/hooks/useAuth';
 
 /**

@@ -30,8 +30,9 @@ describe('Auth Store', () => {
       password: 'admin123',
     };
 
+    let returned: Awaited<ReturnType<typeof result.current.login>> | undefined;
     await act(async () => {
-      await result.current.login(credentials);
+      returned = await result.current.login(credentials);
     });
 
     await waitFor(() => {
@@ -41,6 +42,8 @@ describe('Auth Store', () => {
       expect(result.current.error).toBeNull();
       expect(result.current.isLoading).toBe(false);
     });
+    expect(returned).not.toBeNull();
+    expect(returned?.name).toBe('Alex Guerrero');
   });
 
   it('should set error on failed login', async () => {
@@ -50,8 +53,9 @@ describe('Auth Store', () => {
       password: 'wrongpassword',
     };
 
+    let returned: Awaited<ReturnType<typeof result.current.login>> | undefined;
     await act(async () => {
-      await result.current.login(credentials);
+      returned = await result.current.login(credentials);
     });
 
     await waitFor(() => {
@@ -60,6 +64,7 @@ describe('Auth Store', () => {
       expect(result.current.error).toBe('Invalid email or password');
       expect(result.current.isLoading).toBe(false);
     });
+    expect(returned).toBeNull();
   });
 
   it('should set loading state during login', async () => {

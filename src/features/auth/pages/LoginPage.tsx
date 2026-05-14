@@ -1,9 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Card } from '../../../shared/components/Card';
-import { Button } from '../../../shared/components/Button';
-import { Input } from '../../../shared/components/Input';
-import { Badge } from '../../../shared/components/Badge';
+import { Card, Button, Input, Badge } from '../../../shared/components/ui';
 import { useAuth } from '../hooks/useAuth';
 import { AuthService } from '../services/authService';
 import type { AuthCredentials } from '../types/auth.types';
@@ -35,12 +32,9 @@ export function LoginPage() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    try {
-      await login(formData);
+    const user = await login(formData);
+    if (user) {
       navigate('/dashboard');
-    } catch (err) {
-      // Error is handled by the auth store
-      console.error('Login failed:', err);
     }
   };
 
@@ -77,7 +71,7 @@ export function LoginPage() {
               onChange={handleChange}
               required
               disabled={isLoading}
-              error={error ? '' : undefined}
+              invalid={Boolean(error)}
             />
 
             {/* Password Input */}
@@ -90,7 +84,7 @@ export function LoginPage() {
               onChange={handleChange}
               required
               disabled={isLoading}
-              error={error ? '' : undefined}
+              invalid={Boolean(error)}
             />
 
             {/* Submit Button */}
