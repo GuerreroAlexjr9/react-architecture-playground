@@ -3,6 +3,7 @@
 > **Frontend architecture, from first principles.**
 
 [![ci](https://github.com/GuerreroAlexjr9/react-architecture-playground/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/GuerreroAlexjr9/react-architecture-playground/actions/workflows/ci.yml)
+[![deploy](https://img.shields.io/badge/deploy-vercel-black?logo=vercel)](https://vercel.com)
 
 Axiom is a senior-level React + TypeScript reference codebase. It is built as a portfolio-grade asset that demonstrates how to design, structure, document, and test a scalable frontend product — not as a toy demo, but as a system you could realistically grow into a production application.
 
@@ -69,6 +70,26 @@ npm run build        # type-check + production bundle
 
 Phase 0 — hardening baseline: auth flow, protected routes, app shell, UI primitives, and ~80 baseline tests.
 The roadmap (design tokens, data layer with TanStack Query + MSW, routes for Architecture / Testing / Settings, CI, deploy) lives in [`docs/roadmap.md`](docs/roadmap.md).
+
+## Deployment
+
+This project is configured for [Vercel](https://vercel.com) via [`vercel.json`](vercel.json):
+
+- Framework preset: `vite`
+- Build command: `npm run build`
+- Output directory: `dist`
+- SPA rewrite: every path falls through to `index.html` so client-side routing works.
+- Long-cache headers on `/assets/*` (immutable bundles) and short cache on top-level SVGs.
+
+To deploy:
+
+```bash
+npx vercel link        # one-time, link the local repo to a Vercel project
+npx vercel             # preview deploy
+npx vercel --prod      # production deploy
+```
+
+Vercel automatically builds preview environments for every pull request when the GitHub integration is enabled.
 
 ## License
 
