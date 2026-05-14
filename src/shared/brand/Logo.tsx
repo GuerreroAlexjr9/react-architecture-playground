@@ -8,7 +8,7 @@ import type { SVGProps } from 'react';
  * without bespoke styling props.
  *
  * @example
- * <Logo className="h-8 w-8 text-[var(--primary)]" aria-label="Axiom" />
+ * <Logo className="h-8 w-8 text-primary" aria-label="Axiom" />
  */
 export function Logo({
   title = 'Axiom',

@@ -20,14 +20,14 @@ export function Logomark({
 }: LogomarkProps) {
   return (
     <div className={`flex items-center gap-2 ${className}`} {...props}>
-      <Logo className="h-6 w-6 text-[var(--primary)]" aria-label="Axiom" />
+      <Logo className="h-6 w-6 text-primary" aria-label="Axiom" />
       {!iconOnly && (
         <div className="leading-tight">
-          <span className="text-base font-semibold tracking-tight text-[var(--text-primary)]">
+          <span className="text-base font-semibold tracking-tight text-fg">
             Axiom
           </span>
           {tagline && (
-            <span className="block text-[11px] text-[var(--text-muted)]">
+            <span className="block text-[11px] text-fg-subtle">
               {tagline}
             </span>
           )}

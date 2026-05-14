@@ -46,7 +46,7 @@ export function Input({
       {label && (
         <label
           htmlFor={inputId}
-          className="block text-sm font-medium text-[var(--text-primary)] mb-2"
+          className="block text-sm font-medium text-fg mb-2"
         >
           {label}
         </label>
@@ -55,20 +55,20 @@ export function Input({
         id={inputId}
         aria-invalid={isInvalid || undefined}
         aria-describedby={describedBy}
-        className={`w-full px-3 py-2.5 bg-[var(--bg-surface)] text-[var(--text-primary)] border rounded-[var(--radius-md)] transition-all duration-200 focus:outline-none focus:ring-2 focus:border-transparent disabled:opacity-50 disabled:cursor-not-allowed ${
+        className={`w-full px-3 py-2.5 bg-surface text-fg border rounded-md transition-all duration-200 focus:outline-none focus:ring-2 focus:border-transparent disabled:opacity-50 disabled:cursor-not-allowed ${
           isInvalid
-            ? 'border-[var(--danger)] focus:ring-[var(--danger)]'
-            : 'border-[var(--border-default)] focus:ring-[var(--primary)]'
+            ? 'border-danger focus:ring-danger'
+            : 'border-line focus:ring-primary'
         } ${className}`}
         {...props}
       />
       {error && (
-        <p id={errorId} className="mt-1 text-sm text-[var(--danger)]">
+        <p id={errorId} className="mt-1 text-sm text-danger">
           {error}
         </p>
       )}
       {helperText && !error && (
-        <p id={helperId} className="mt-1 text-sm text-[var(--text-muted)]">
+        <p id={helperId} className="mt-1 text-sm text-fg-subtle">
           {helperText}
         </p>
       )}

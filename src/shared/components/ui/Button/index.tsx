@@ -23,12 +23,12 @@ export function Button({
   className = '',
   ...props
 }: ButtonProps) {
-  const baseStyles = 'font-medium rounded-[var(--radius-md)] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-[var(--bg-app)]';
+  const baseStyles = 'font-medium rounded-md transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-canvas';
 
   const variantStyles = {
-    primary: 'bg-[var(--primary)] text-white hover:bg-[var(--primary-hover)] active:bg-[var(--primary-active)] focus:ring-[var(--primary)]',
-    secondary: 'bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-default)] hover:bg-[var(--bg-card)] focus:ring-[var(--primary)]',
-    ghost: 'bg-transparent text-[var(--text-primary)] hover:bg-[var(--bg-surface)] focus:ring-[var(--primary)]',
+    primary: 'bg-primary text-white hover:bg-primary-hover active:bg-primary-active focus:ring-primary',
+    secondary: 'bg-surface text-fg border border-line hover:bg-card focus:ring-primary',
+    ghost: 'bg-transparent text-fg hover:bg-surface focus:ring-primary',
   };
 
   const sizeStyles = {

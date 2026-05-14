@@ -19,16 +19,16 @@ export function Card({
 }: CardProps) {
   return (
     <div
-      className={`bg-[var(--bg-card)] border border-[var(--border-default)] rounded-[var(--radius-lg)] overflow-hidden ${className}`}
+      className={`bg-card border border-line rounded-lg overflow-hidden ${className}`}
     >
       {header && (
-        <div className="px-6 py-4 border-b border-[var(--border-default)]">
+        <div className="px-6 py-4 border-b border-line">
           {header}
         </div>
       )}
       <div className="px-6 py-4">{children}</div>
       {footer && (
-        <div className="px-6 py-4 border-t border-[var(--border-default)] bg-[var(--bg-surface)]">
+        <div className="px-6 py-4 border-t border-line bg-surface">
           {footer}
         </div>
       )}

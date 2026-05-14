@@ -18,11 +18,11 @@ export function PageHeader({
   return (
     <div className="flex items-start justify-between mb-8">
       <div>
-        <h1 className="text-3xl font-bold text-[var(--text-primary)]">
+        <h1 className="text-3xl font-bold text-fg">
           {title}
         </h1>
         {subtitle && (
-          <p className="mt-2 text-[var(--text-secondary)]">{subtitle}</p>
+          <p className="mt-2 text-fg-muted">{subtitle}</p>
         )}
       </div>
       {actions && <div className="flex gap-3">{actions}</div>}
