@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../../../features/auth/hooks/useAuth';
 import { Button } from '../../ui/Button';
 import { Badge } from '../../ui/Badge';
+import { Logomark } from '../../../brand';
 
 /**
  * Sidebar component
@@ -46,14 +47,9 @@ export function Sidebar({ items }: SidebarProps) {
 
   return (
     <div className="flex flex-col h-full">
-      {/* Logo / Header */}
+      {/* Brand */}
       <div className="px-6 py-6 border-b border-[var(--border-default)]">
-        <h1 className="text-lg font-bold text-[var(--text-primary)]">
-          React<span className="text-[var(--primary)]">Arch</span>
-        </h1>
-        <p className="text-xs text-[var(--text-muted)] mt-1">
-          Architecture Playground
-        </p>
+        <Logomark tagline="Architecture Playground" />
       </div>
 
       {/* Navigation */}
