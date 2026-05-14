@@ -9,6 +9,11 @@
  */
 export default {
   extends: ['@commitlint/config-conventional'],
+  /**
+   * Skip merge commits. Git's default merge subject is `Merge branch …`,
+   * which does not (and should not) follow Conventional Commits.
+   */
+  ignores: [(message) => /^Merge /.test(message) || /^merge:/i.test(message)],
   rules: {
     'type-enum': [
       2,
