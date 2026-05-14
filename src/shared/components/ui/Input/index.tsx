@@ -1,6 +1,9 @@
 import React, { useId } from 'react';
+import { cn } from '../../../utils/cn';
+import { inputStyles } from './Input.styles';
 
-interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
+export interface InputProps
+  extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;
   /**
    * Field-level error message. When provided (non-empty), the input is
@@ -19,7 +22,7 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
 
 /**
  * Input component
- * A reusable input field with label, validation states and a11y wiring.
+ * Reusable input field with label, validation states and a11y wiring.
  */
 export function Input({
   label,
@@ -27,7 +30,7 @@ export function Input({
   invalid,
   helperText,
   id,
-  className = '',
+  className,
   'aria-describedby': ariaDescribedBy,
   ...props
 }: InputProps) {
@@ -55,11 +58,10 @@ export function Input({
         id={inputId}
         aria-invalid={isInvalid || undefined}
         aria-describedby={describedBy}
-        className={`w-full px-3 py-2.5 bg-surface text-fg border rounded-md transition-all duration-200 focus:outline-none focus:ring-2 focus:border-transparent disabled:opacity-50 disabled:cursor-not-allowed ${
-          isInvalid
-            ? 'border-danger focus:ring-danger'
-            : 'border-line focus:ring-primary'
-        } ${className}`}
+        className={cn(
+          inputStyles({ state: isInvalid ? 'invalid' : 'default' }),
+          className,
+        )}
         {...props}
       />
       {error && (
