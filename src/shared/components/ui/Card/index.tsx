@@ -1,30 +1,35 @@
 import React from 'react';
+import { cn } from '../../../utils/cn';
+import { cardStyles, type CardVariantProps } from './Card.styles';
 
-interface CardProps {
+export interface CardProps
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'children'>,
+    CardVariantProps {
   children: React.ReactNode;
-  className?: string;
   header?: React.ReactNode;
   footer?: React.ReactNode;
 }
 
 /**
  * Card component
- * A reusable container for content with optional header and footer
+ * Container for grouped content with optional header and footer slots.
  */
 export function Card({
   children,
-  className = '',
+  className,
+  radius,
+  elevated,
   header,
   footer,
+  ...props
 }: CardProps) {
   return (
     <div
-      className={`bg-card border border-line rounded-lg overflow-hidden ${className}`}
+      className={cn(cardStyles({ radius, elevated }), className)}
+      {...props}
     >
       {header && (
-        <div className="px-6 py-4 border-b border-line">
-          {header}
-        </div>
+        <div className="px-6 py-4 border-b border-line">{header}</div>
       )}
       <div className="px-6 py-4">{children}</div>
       {footer && (
