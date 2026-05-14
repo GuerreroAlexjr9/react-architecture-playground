@@ -48,7 +48,7 @@ export function Sidebar({ items }: SidebarProps) {
   return (
     <div className="flex flex-col h-full">
       {/* Brand */}
-      <div className="px-6 py-6 border-b border-[var(--border-default)]">
+      <div className="px-6 py-6 border-b border-line">
         <Logomark tagline="Architecture Playground" />
       </div>
 
@@ -66,12 +66,12 @@ export function Sidebar({ items }: SidebarProps) {
               : pathname === item.href || pathname.startsWith(`${item.href}/`));
 
           const baseClasses =
-            'group w-full flex items-center justify-between gap-2 text-left px-4 py-2.5 rounded-[var(--radius-md)] text-sm font-medium transition-colors';
+            'group w-full flex items-center justify-between gap-2 text-left px-4 py-2.5 rounded-md text-sm font-medium transition-colors';
           const stateClasses = item.disabled
-            ? 'text-[var(--text-muted)] cursor-not-allowed opacity-60'
+            ? 'text-fg-subtle cursor-not-allowed opacity-60'
             : isActive
-              ? 'bg-[var(--primary-soft)] text-[var(--text-primary)]'
-              : 'text-[var(--text-secondary)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)]';
+              ? 'bg-primary-soft text-fg'
+              : 'text-fg-muted hover:bg-card hover:text-fg';
 
           return (
             <button
@@ -99,13 +99,13 @@ export function Sidebar({ items }: SidebarProps) {
       </nav>
 
       {/* User Section */}
-      <div className="px-3 py-6 border-t border-[var(--border-default)] space-y-3">
+      <div className="px-3 py-6 border-t border-line space-y-3">
         {user && (
           <div className="px-4 py-2">
-            <p className="text-sm font-medium text-[var(--text-primary)]">
+            <p className="text-sm font-medium text-fg">
               {user.name}
             </p>
-            <p className="text-xs text-[var(--text-muted)] capitalize">
+            <p className="text-xs text-fg-subtle capitalize">
               {user.role}
             </p>
           </div>

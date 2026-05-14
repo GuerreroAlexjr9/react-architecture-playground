@@ -19,11 +19,11 @@ export function AppShell({
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
   return (
-    <div className="min-h-screen bg-[var(--bg-app)]">
+    <div className="min-h-screen bg-canvas">
       {/* Sidebar */}
       {sidebar && (
         <aside
-          className={`fixed left-0 top-0 bottom-0 h-screen bg-[var(--bg-surface)] border-r border-[var(--border-default)] transition-all duration-300 ${
+          className={`fixed left-0 top-0 bottom-0 h-screen bg-surface border-r border-line transition-all duration-300 ${
             sidebarOpen ? 'w-64' : 'w-0'
           } overflow-hidden z-40`}
         >
@@ -39,16 +39,16 @@ export function AppShell({
       >
         {/* Topbar */}
         {topbar && (
-          <div className="sticky top-0 bg-[var(--bg-surface)] border-b border-[var(--border-default)] z-30">
+          <div className="sticky top-0 bg-surface border-b border-line z-30">
             <div className="flex items-center h-16 px-6">
               {sidebar && (
                 <button
                   onClick={() => setSidebarOpen(!sidebarOpen)}
-                  className="mr-4 p-2 hover:bg-[var(--bg-card)] rounded-[var(--radius-md)] transition-colors"
+                  className="mr-4 p-2 hover:bg-card rounded-md transition-colors"
                   aria-label="Toggle sidebar"
                 >
                   <svg
-                    className="w-5 h-5 text-[var(--text-primary)]"
+                    className="w-5 h-5 text-fg"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"

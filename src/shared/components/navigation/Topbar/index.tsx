@@ -17,18 +17,18 @@ export function Topbar({ title = 'Dashboard', breadcrumb = [] }: TopbarProps) {
   return (
     <div className="flex items-center justify-between w-full">
       <div>
-        <h2 className="text-lg font-semibold text-[var(--text-primary)]">
+        <h2 className="text-lg font-semibold text-fg">
           {title}
         </h2>
         {breadcrumb.length > 0 && (
-          <nav className="mt-2 flex gap-2 text-sm text-[var(--text-muted)]">
+          <nav className="mt-2 flex gap-2 text-sm text-fg-subtle">
             {breadcrumb.map((crumb, idx) => (
               <React.Fragment key={idx}>
                 {idx > 0 && <span>/</span>}
                 {crumb.href ? (
                   <a
                     href={crumb.href}
-                    className="hover:text-[var(--text-primary)] transition-colors"
+                    className="hover:text-fg transition-colors"
                   >
                     {crumb.label}
                   </a>

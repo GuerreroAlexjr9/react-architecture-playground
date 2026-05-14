@@ -40,15 +40,15 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[var(--bg-app)] to-[var(--bg-surface)] flex items-center justify-center px-4 py-12">
+    <div className="min-h-screen bg-gradient-to-br from-canvas to-surface flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md">
         {/* Brand */}
         <div className="text-center mb-8">
-          <Logo className="h-10 w-10 mx-auto mb-4 text-[var(--primary)]" />
-          <h1 className="text-4xl font-bold text-[var(--text-primary)] mb-2 tracking-tight">
+          <Logo className="h-10 w-10 mx-auto mb-4 text-primary" />
+          <h1 className="text-4xl font-bold text-fg mb-2 tracking-tight">
             Axiom
           </h1>
-          <p className="text-[var(--text-secondary)]">
+          <p className="text-fg-muted">
             Frontend architecture, from first principles.
           </p>
         </div>
@@ -58,7 +58,7 @@ export function LoginPage() {
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* Error Message */}
             {error && (
-              <div className="p-4 bg-[var(--danger)]/20 border border-[var(--danger)] rounded-[var(--radius-md)] text-[var(--danger)] text-sm">
+              <div className="p-4 bg-danger/20 border border-danger rounded-md text-danger text-sm">
                 {error}
               </div>
             )}
@@ -103,23 +103,23 @@ export function LoginPage() {
         </Card>
 
         {/* Mock Credentials Display */}
-        <div className="bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-[var(--radius-lg)] p-6">
-          <h3 className="text-sm font-semibold text-[var(--text-primary)] mb-4">
+        <div className="bg-surface border border-line rounded-lg p-6">
+          <h3 className="text-sm font-semibold text-fg mb-4">
             Mock Credentials
           </h3>
           <div className="space-y-3">
             {mockCredentials.map((cred, idx) => (
               <div
                 key={idx}
-                className="p-3 bg-[var(--bg-card)] border border-[var(--border-muted)] rounded-[var(--radius-md)] group cursor-pointer hover:border-[var(--primary)]/50 transition-colors"
+                className="p-3 bg-card border border-line-subtle rounded-md group cursor-pointer hover:border-primary/50 transition-colors"
                 onClick={() => handleQuickFill(cred.email, cred.password)}
               >
                 <div className="flex items-center justify-between">
                   <div className="flex-1">
-                    <p className="text-xs font-mono text-[var(--text-secondary)]">
+                    <p className="text-xs font-mono text-fg-muted">
                       {cred.email}
                     </p>
-                    <p className="text-xs font-mono text-[var(--text-muted)] mt-1">
+                    <p className="text-xs font-mono text-fg-subtle mt-1">
                       {cred.password}
                     </p>
                   </div>
@@ -130,7 +130,7 @@ export function LoginPage() {
               </div>
             ))}
           </div>
-          <p className="text-xs text-[var(--text-muted)] mt-4">
+          <p className="text-xs text-fg-subtle mt-4">
             💡 Click any credential to auto-fill the form above
           </p>
         </div>

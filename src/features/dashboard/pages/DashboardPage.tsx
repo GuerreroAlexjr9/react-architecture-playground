@@ -26,15 +26,15 @@ export function DashboardPage() {
         {/* Authenticated Status Card */}
         <Card>
           <div className="flex items-start justify-between mb-4">
-            <h3 className="font-semibold text-[var(--text-primary)]">
+            <h3 className="font-semibold text-fg">
               Authenticated
             </h3>
             <Badge variant="success">Active</Badge>
           </div>
-          <p className="text-3xl font-bold text-[var(--text-primary)] mt-4">
+          <p className="text-3xl font-bold text-fg mt-4">
             Yes
           </p>
-          <p className="text-[var(--text-muted)] text-sm mt-2">
+          <p className="text-fg-subtle text-sm mt-2">
             Session active and secured
           </p>
         </Card>
@@ -42,17 +42,17 @@ export function DashboardPage() {
         {/* Current Role Card */}
         <Card>
           <div className="flex items-start justify-between mb-4">
-            <h3 className="font-semibold text-[var(--text-primary)]">
+            <h3 className="font-semibold text-fg">
               Current Role
             </h3>
             <Badge variant="default">
               {user?.role.toUpperCase()}
             </Badge>
           </div>
-          <p className="text-3xl font-bold text-[var(--text-primary)] mt-4">
+          <p className="text-3xl font-bold text-fg mt-4">
             {user?.name}
           </p>
-          <p className="text-[var(--text-muted)] text-sm mt-2">
+          <p className="text-fg-subtle text-sm mt-2">
             Authorized for this role
           </p>
         </Card>
@@ -60,15 +60,15 @@ export function DashboardPage() {
         {/* Architecture Status Card */}
         <Card>
           <div className="flex items-start justify-between mb-4">
-            <h3 className="font-semibold text-[var(--text-primary)]">
+            <h3 className="font-semibold text-fg">
               Status
             </h3>
             <Badge variant="info">Phase 1</Badge>
           </div>
-          <p className="text-3xl font-bold text-[var(--text-primary)] mt-4">
+          <p className="text-3xl font-bold text-fg mt-4">
             Foundation
           </p>
-          <p className="text-[var(--text-muted)] text-sm mt-2">
+          <p className="text-fg-subtle text-sm mt-2">
             MVP baseline in progress
           </p>
         </Card>
@@ -76,7 +76,7 @@ export function DashboardPage() {
 
       {/* Core Modules Section */}
       <div className="mb-8">
-        <h2 className="text-xl font-bold text-[var(--text-primary)] mb-4">
+        <h2 className="text-xl font-bold text-fg mb-4">
           Core Modules
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -84,17 +84,17 @@ export function DashboardPage() {
           <Card
             header={
               <div className="flex items-center justify-between">
-                <h3 className="font-semibold text-[var(--text-primary)]">
+                <h3 className="font-semibold text-fg">
                   Authentication Module
                 </h3>
                 <Badge variant="success">Ready</Badge>
               </div>
             }
           >
-            <p className="text-[var(--text-secondary)] text-sm">
+            <p className="text-fg-muted text-sm">
               Mock sign-in flow with email/password validation, session state management, and role-based access control.
             </p>
-            <ul className="mt-4 space-y-2 text-sm text-[var(--text-muted)]">
+            <ul className="mt-4 space-y-2 text-sm text-fg-subtle">
               <li>✓ Login with credentials validation</li>
               <li>✓ User session management</li>
               <li>✓ Mock user storage</li>
@@ -105,17 +105,17 @@ export function DashboardPage() {
           <Card
             header={
               <div className="flex items-center justify-between">
-                <h3 className="font-semibold text-[var(--text-primary)]">
+                <h3 className="font-semibold text-fg">
                   Routing Layer
                 </h3>
                 <Badge variant="success">Ready</Badge>
               </div>
             }
           >
-            <p className="text-[var(--text-secondary)] text-sm">
+            <p className="text-fg-muted text-sm">
               Public and protected routes with intentional navigation rules and automatic redirects.
             </p>
-            <ul className="mt-4 space-y-2 text-sm text-[var(--text-muted)]">
+            <ul className="mt-4 space-y-2 text-sm text-fg-subtle">
               <li>✓ Route protection guards</li>
               <li>✓ Authenticated redirects</li>
               <li>✓ Canonical /login entry point</li>
@@ -126,17 +126,17 @@ export function DashboardPage() {
           <Card
             header={
               <div className="flex items-center justify-between">
-                <h3 className="font-semibold text-[var(--text-primary)]">
+                <h3 className="font-semibold text-fg">
                   Testing Foundation
                 </h3>
                 <Badge variant="info">In Progress</Badge>
               </div>
             }
           >
-            <p className="text-[var(--text-secondary)] text-sm">
+            <p className="text-fg-muted text-sm">
               Test strategy and initial setup ready for auth flow and route guard coverage.
             </p>
-            <ul className="mt-4 space-y-2 text-sm text-[var(--text-muted)]">
+            <ul className="mt-4 space-y-2 text-sm text-fg-subtle">
               <li>✓ Vitest configured</li>
               <li>✓ React Testing Library ready</li>
               <li>⧗ Auth tests in progress</li>
@@ -147,17 +147,17 @@ export function DashboardPage() {
           <Card
             header={
               <div className="flex items-center justify-between">
-                <h3 className="font-semibold text-[var(--text-primary)]">
+                <h3 className="font-semibold text-fg">
                   UI System
                 </h3>
                 <Badge variant="success">Ready</Badge>
               </div>
             }
           >
-            <p className="text-[var(--text-secondary)] text-sm">
+            <p className="text-fg-muted text-sm">
               Reusable component library with dark premium tokens and design consistency.
             </p>
-            <ul className="mt-4 space-y-2 text-sm text-[var(--text-muted)]">
+            <ul className="mt-4 space-y-2 text-sm text-fg-subtle">
               <li>✓ Tailwind CSS configured</li>
               <li>✓ Dark premium tokens</li>
               <li>✓ Base components (Button, Input, Card)</li>
@@ -168,7 +168,7 @@ export function DashboardPage() {
 
       {/* Technical Overview Section */}
       <Card>
-        <h3 className="text-lg font-bold text-[var(--text-primary)] mb-6">
+        <h3 className="text-lg font-bold text-fg mb-6">
           Technical Overview
         </h3>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
@@ -182,11 +182,11 @@ export function DashboardPage() {
             { label: 'Testing', value: 'Vitest' },
             { label: 'Phase', value: 'MVP Foundation' },
           ].map((item) => (
-            <div key={item.label} className="border-l border-[var(--border-default)] pl-4">
-              <p className="text-xs text-[var(--text-muted)] uppercase tracking-wide">
+            <div key={item.label} className="border-l border-line pl-4">
+              <p className="text-xs text-fg-subtle uppercase tracking-wide">
                 {item.label}
               </p>
-              <p className="text-sm font-semibold text-[var(--text-primary)] mt-1">
+              <p className="text-sm font-semibold text-fg mt-1">
                 {item.value}
               </p>
             </div>
@@ -195,14 +195,14 @@ export function DashboardPage() {
       </Card>
 
       {/* Next Steps */}
-      <Card className="mt-8 bg-[var(--primary-soft)] border-[var(--primary)]/30">
-        <h3 className="text-lg font-bold text-[var(--text-primary)] mb-2">
+      <Card className="mt-8 bg-primary-soft border-primary/30">
+        <h3 className="text-lg font-bold text-fg mb-2">
           Next Implementation Goals
         </h3>
-        <p className="text-[var(--text-secondary)] text-sm mb-4">
+        <p className="text-fg-muted text-sm mb-4">
           This foundation is ready for the following phases:
         </p>
-        <ul className="space-y-2 text-sm text-[var(--text-secondary)]">
+        <ul className="space-y-2 text-sm text-fg-muted">
           <li>📋 Complete test coverage for auth flow and route protection</li>
           <li>🎨 Expand component library with advanced UI patterns</li>
           <li>📊 Add dashboard modules and real data integration</li>
