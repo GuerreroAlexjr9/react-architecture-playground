@@ -2,6 +2,8 @@
 
 > **Frontend architecture, from first principles.**
 
+[![ci](https://github.com/GuerreroAlexjr9/react-architecture-playground/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/GuerreroAlexjr9/react-architecture-playground/actions/workflows/ci.yml)
+
 Axiom is a senior-level React + TypeScript reference codebase. It is built as a portfolio-grade asset that demonstrates how to design, structure, document, and test a scalable frontend product — not as a toy demo, but as a system you could realistically grow into a production application.
 
 ---
