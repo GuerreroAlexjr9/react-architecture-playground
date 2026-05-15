@@ -171,3 +171,21 @@ A fresh page load wiped the in-memory auth state, bouncing returning users to `/
 
 ### Rationale
 Persisting only identity fields keeps the storage payload tiny and avoids leaking transient UI state. The hydration flag turns a race condition into a deterministic state machine: `hydrating → authenticated | unauthenticated`. The spinner uses the same tokens as the rest of the app so it doesn't look like a stub.
+
+---
+
+## Decision 014 — Feature Hooks Wrap `useQuery`, Services Own `fetch`
+
+### Context
+Components reaching for `fetch` directly couples view code to transport details. Co-locating `useQuery` calls inside components forces every consumer to redeclare query keys and stale times.
+
+### Decision
+Each feature owns three layers:
+- **Service** (`features/<x>/services/*.ts`): pure functions that call `fetch`, throw `ApiError` on non-2xx, and return typed records.
+- **Hook** (`features/<x>/hooks/use*.ts`): wraps the service in `useQuery` (or `useMutation`) with a feature-namespaced query key factory.
+- **Page/Component**: consumes the hook and renders loading / error / data branches.
+
+Shared API contracts live in `src/shared/types/api.types.ts` along with `jsonOrThrow` and `ApiError`.
+
+### Rationale
+The split lets services be unit-tested without React, hooks be tested with `renderHook`, and pages be tested with realistic MSW responses. Query keys live next to the hook so cache invalidation stays local to the feature that owns the data.
