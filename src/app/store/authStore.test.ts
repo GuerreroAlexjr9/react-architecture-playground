@@ -5,12 +5,14 @@ import type { AuthCredentials } from '../../features/auth/types/auth.types';
 
 describe('Auth Store', () => {
   beforeEach(() => {
+    localStorage.clear();
     // Reset store state before each test
     useAuthStore.setState({
       user: null,
       isAuthenticated: false,
       isLoading: false,
       error: null,
+      hasHydrated: true,
     });
   });
 

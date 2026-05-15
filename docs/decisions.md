@@ -156,3 +156,18 @@ Use Mock Service Worker (`msw` v2) with one shared `handlers.ts`:
 
 ### Rationale
 The UI talks to real `fetch` against real URLs. Swapping MSW for a real backend later is a one-line change in service modules, not a refactor. Tests exercise the same handlers the app uses in dev.
+
+---
+
+## Decision 013 — Persisted Auth Slice + Hydration-Aware Guards
+
+### Context
+A fresh page load wiped the in-memory auth state, bouncing returning users to `/login` even though they had just signed in. Earlier code had also stripped the `isLoading`/hydration branch from `ProtectedRoute`, leading to a one-frame flash of the login screen on deep links.
+
+### Decision
+- Wrap `useAuthStore` with `zustand/middleware`'s `persist`, partializing only `{ user, isAuthenticated }` into `localStorage` under the key `axiom.auth` with `version: 1`.
+- Expose a `hasHydrated` boolean set via `onRehydrateStorage` so consumers can distinguish "no session" from "haven't checked yet".
+- Reintroduce a loading branch in `ProtectedRoute` that renders an accessible spinner (`role="status"`, `aria-live="polite"`) until `hasHydrated` flips to true.
+
+### Rationale
+Persisting only identity fields keeps the storage payload tiny and avoids leaking transient UI state. The hydration flag turns a race condition into a deterministic state machine: `hydrating → authenticated | unauthenticated`. The spinner uses the same tokens as the rest of the app so it doesn't look like a stub.
