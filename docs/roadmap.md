@@ -37,7 +37,7 @@ Goal: introduce a real data fetching architecture with mocked HTTP endpoints, so
 | PR  | Scope                                                                                | Status |
 | --- | ------------------------------------------------------------------------------------ | ------ |
 | #15 | TanStack Query provider + MSW (browser + node) handlers for `/auth /users /metrics`  | ✅     |
-| #16 | `zustand/persist` on `authStore` + reintroduce `isLoading` in `ProtectedRoute`       | ⏳     |
+| #16 | `zustand/persist` on `authStore` + reintroduce `isLoading` in `ProtectedRoute`       | ✅     |
 | #17 | Feature data hooks (`useUsers`, `useMetrics`) consumed by Dashboard                  | ⏳     |
 
 ## Phase 3 — Features & RBAC
