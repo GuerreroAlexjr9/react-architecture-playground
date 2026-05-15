@@ -49,3 +49,110 @@ Introduce Vitest and Testing Library in the MVP phase, not later.
 
 ### Rationale
 Testing is part of the architecture, not a final polish step.
+
+---
+
+## Decision 005 — Conventional Commits + Husky + lint-staged
+
+### Context
+The repo doubles as a portfolio piece, so the git history must read like a senior engineer wrote it.
+
+### Decision
+Enforce Conventional Commits via `@commitlint/config-conventional` on `commit-msg` and run ESLint + Prettier on staged files via `lint-staged` on `pre-commit`. Merge subjects (`Merge ...` and `merge: ...`) are explicitly ignored.
+
+### Rationale
+Predictable commit messages unlock automatic changelog generation and signal discipline; lint-staged keeps the hook fast by only touching changed files.
+
+---
+
+## Decision 006 — CI as a Gate, Not a Suggestion
+
+### Context
+A portfolio repo must demonstrate that "green main" is real, not aspirational.
+
+### Decision
+GitHub Actions runs `lint → tsc --noEmit → vitest run → vite build` on every PR and push to `develop`/`main` on Node 20. PR titles are validated separately with `amannn/action-semantic-pull-request`.
+
+### Rationale
+Catching breakage at the PR boundary is cheaper than reverting from `develop`. Splitting steps gives precise failure signal.
+
+---
+
+## Decision 007 — Vercel for Deploy, SPA Rewrite Explicit
+
+### Context
+React Router v7 owns client-side routing; the host must not 404 on deep links.
+
+### Decision
+Deploy via Vercel with `vercel.json` declaring framework `vite`, a catch-all rewrite `/(.*) → /index.html`, and `Cache-Control: public, max-age=31536000, immutable` for `/assets/*`.
+
+### Rationale
+Explicit config beats framework auto-detection when behavior matters. Immutable hashed assets give us confident long caching.
+
+---
+
+## Decision 008 — Design Tokens via Tailwind v4 `@theme`, Not Arbitrary Vars
+
+### Context
+Phase 0 used `bg-[var(--color-canvas)]` arbitrary classes everywhere. This bypasses Tailwind's variant engine and makes refactors painful.
+
+### Decision
+Move every token (color, radius, shadow) into a single `@theme` block in `src/styles.css`. Components consume them as first-class utilities (`bg-canvas`, `text-fg-muted`, `border-line`, `rounded-lg`).
+
+### Rationale
+Tokens become typed utilities with hover/focus/dark variants for free. The CSS bundle dropped to ~21 kB / ~5 kB gzipped after the migration.
+
+---
+
+## Decision 009 — `cva` + `cn()` for Variants, Colocated `*.styles.ts`
+
+### Context
+Primitive components were hand-concatenating className strings, making variants hard to read and test.
+
+### Decision
+Adopt `class-variance-authority` for variant definitions and a `cn()` helper (`clsx` + `tailwind-merge`) for composition. Each primitive lives in `ComponentName/{index.tsx, ComponentName.styles.ts}`.
+
+### Rationale
+Variants become declarative and type-safe via `VariantProps`. Colocating styles in a separate file also satisfies `react-refresh/only-export-components`.
+
+---
+
+## Decision 010 — Storybook as the Living Style Guide
+
+### Context
+Design system work needs a place to render primitives in isolation, demo all variants and run a11y checks.
+
+### Decision
+Storybook 10 with `@storybook/react-vite`, `addon-docs` and `addon-a11y`. Stories live next to components as `*.stories.tsx` and import the same `styles.css` so they render against the real tokens.
+
+### Rationale
+Co-located stories stay in sync with components. Reusing the app's CSS guarantees the Storybook canvas matches production.
+
+---
+
+## Decision 011 — TanStack Query for Server State
+
+### Context
+Components need fetching, caching, deduping and background revalidation. Doing this in `useEffect` or in Zustand reinvents a worse Query.
+
+### Decision
+Adopt `@tanstack/react-query` v5 as the single owner of server state. A `QueryProvider` at the app root configures defaults (`staleTime: 30s`, `retry: 1`, `refetchOnWindowFocus: false`). Devtools mount only in `import.meta.env.DEV`.
+
+### Rationale
+Zustand keeps client state minimal (auth, UI). Query handles cache, retries and inflight dedupe. Splitting the two prevents the classic "global store as a fetch cache" anti-pattern.
+
+---
+
+## Decision 012 — MSW as the Mock Backend (Browser + Node)
+
+### Context
+Mocking inside service modules couples tests to implementation and never produces a realistic network surface.
+
+### Decision
+Use Mock Service Worker (`msw` v2) with one shared `handlers.ts`:
+- Browser: `setupWorker` started conditionally from `main.tsx` only when `import.meta.env.DEV`.
+- Node/Vitest: `setupServer` wired in `src/test/setup.ts` with `listen / resetHandlers / close`.
+- Data: `@mswjs/data` factories seeded by `@faker-js/faker` (fixed seed). Demo users with known credentials are inserted explicitly.
+
+### Rationale
+The UI talks to real `fetch` against real URLs. Swapping MSW for a real backend later is a one-line change in service modules, not a refactor. Tests exercise the same handlers the app uses in dev.
