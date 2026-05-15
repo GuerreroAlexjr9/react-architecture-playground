@@ -19,8 +19,9 @@ src/
     providers/        # QueryProvider (TanStack Query + Devtools)
     store/            # Zustand slices (authStore)
   features/
-    auth/
-    dashboard/
+    auth/             # services, hooks, pages, types
+    dashboard/        # services, hooks, pages
+    users/            # services, hooks
   mocks/              # MSW: db.ts (@mswjs/data + faker), handlers.ts, browser.ts, node.ts
   shared/
     brand/

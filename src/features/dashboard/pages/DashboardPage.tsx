@@ -3,6 +3,13 @@ import { Sidebar, Topbar } from '../../../shared/components/navigation';
 import { PageHeader } from '../../../shared/components/page-header';
 import { Card, Badge } from '../../../shared/components/ui';
 import { useAuth } from '../../auth/hooks/useAuth';
+import { useMetrics, useUsersCount } from '../hooks/useDashboardData';
+
+const trendBadge: Record<'up' | 'down' | 'flat', 'success' | 'danger' | 'neutral'> = {
+  up: 'success',
+  down: 'danger',
+  flat: 'neutral',
+};
 
 /**
  * DashboardPage
@@ -10,6 +17,8 @@ import { useAuth } from '../../auth/hooks/useAuth';
  */
 export function DashboardPage() {
   const { user } = useAuth();
+  const metrics = useMetrics();
+  const usersCount = useUsersCount();
 
   return (
     <AppShell
@@ -166,12 +175,66 @@ export function DashboardPage() {
         </div>
       </div>
 
+      {/* Live Metrics Section (powered by TanStack Query + MSW) */}
+      <section aria-labelledby="live-metrics-heading" className="mb-8">
+        <div className="flex items-end justify-between mb-4">
+          <h2 id="live-metrics-heading" className="text-xl font-bold text-fg">
+            Live Metrics
+          </h2>
+          <p className="text-xs text-fg-subtle">
+            {usersCount.isPending
+              ? 'Loading team…'
+              : usersCount.isError
+                ? 'Team unavailable'
+                : `${usersCount.data} teammates`}
+          </p>
+        </div>
+
+        {metrics.isPending ? (
+          <div
+            role="status"
+            aria-live="polite"
+            className="grid grid-cols-2 md:grid-cols-4 gap-4"
+          >
+            {Array.from({ length: 4 }).map((_, i) => (
+              <Card key={i}>
+                <div className="h-4 w-24 rounded bg-line animate-pulse" />
+                <div className="h-8 w-16 rounded bg-line animate-pulse mt-3" />
+              </Card>
+            ))}
+            <span className="sr-only">Loading metrics…</span>
+          </div>
+        ) : metrics.isError ? (
+          <Card>
+            <p role="alert" className="text-danger text-sm">
+              Couldn't load metrics. Please retry.
+            </p>
+          </Card>
+        ) : (
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {metrics.data.map((m) => (
+              <Card key={m.id}>
+                <div className="flex items-start justify-between">
+                  <h3 className="text-sm font-medium text-fg-muted">
+                    {m.label}
+                  </h3>
+                  <Badge variant={trendBadge[m.trend]}>
+                    {m.trend === 'flat' ? '—' : m.trend === 'up' ? '↑' : '↓'}{' '}
+                    {Math.abs(m.delta)}
+                  </Badge>
+                </div>
+                <p className="text-3xl font-bold text-fg mt-3">{m.value}</p>
+              </Card>
+            ))}
+          </div>
+        )}
+      </section>
+
       {/* Technical Overview Section */}
       <Card>
         <h3 className="text-lg font-bold text-fg mb-6">
           Technical Overview
-        </h3>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+        </h3>        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
           {[
             { label: 'Frontend', value: 'React 19' },
             { label: 'Language', value: 'TypeScript' },

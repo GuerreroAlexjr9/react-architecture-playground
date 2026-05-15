@@ -30,7 +30,7 @@ Goal: turn the ad-hoc primitives into a proper design system with tokens, varian
 | #13 | `cn()` helper + `class-variance-authority` for primitives + `*.styles.ts`   | ✅     |
 | #14 | Storybook 10 + CSF3 stories for primitives and brand                        | ✅     |
 
-## Phase 2 — Data Layer (in progress)
+## Phase 2 — Data Layer ✅
 
 Goal: introduce a real data fetching architecture with mocked HTTP endpoints, so features can be built against realistic contracts.
 
@@ -38,7 +38,7 @@ Goal: introduce a real data fetching architecture with mocked HTTP endpoints, so
 | --- | ------------------------------------------------------------------------------------ | ------ |
 | #15 | TanStack Query provider + MSW (browser + node) handlers for `/auth /users /metrics`  | ✅     |
 | #16 | `zustand/persist` on `authStore` + reintroduce `isLoading` in `ProtectedRoute`       | ✅     |
-| #17 | Feature data hooks (`useUsers`, `useMetrics`) consumed by Dashboard                  | ⏳     |
+| #17 | Feature data hooks (`useUsers`, `useMetrics`) consumed by Dashboard                  | ✅     |
 
 ## Phase 3 — Features & RBAC
 
